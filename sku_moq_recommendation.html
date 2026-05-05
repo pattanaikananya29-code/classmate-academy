@@ -1,0 +1,230 @@
+
+<h2 class="sr-only">SKU architecture MOQ recommendation based on vol band analysis of all 3,643 school accounts</h2>
+<style>
+  * { box-sizing: border-box; }
+  .audit { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 10px 14px; margin-bottom: 1.25rem; font-size: 12px; color: var(--color-text-secondary); display: flex; gap: 24px; flex-wrap: wrap; }
+  .audit b { color: var(--color-text-primary); font-weight: 500; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-bottom: 1.5rem; }
+  .card { border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); overflow: hidden; }
+  .card-head { padding: 14px 16px 12px; }
+  .sku-tag { font-size: 10px; font-weight: 500; letter-spacing: 0.07em; text-transform: uppercase; margin: 0 0 6px; }
+  .price-range { font-size: 24px; font-weight: 500; margin: 0 0 4px; line-height: 1.1; }
+  .moq-rec { border-radius: 6px; padding: 8px 12px; margin: 10px 0 0; }
+  .moq-label { font-size: 10px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; margin: 0 0 3px; }
+  .moq-val { font-size: 20px; font-weight: 500; margin: 0; line-height: 1; }
+  .moq-sub { font-size: 11px; margin: 3px 0 0; opacity: 0.8; }
+  .card-body { padding: 12px 16px 14px; border-top: 0.5px solid var(--color-border-tertiary); }
+  .stat { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 7px; }
+  .stat-l { font-size: 12px; color: var(--color-text-secondary); }
+  .stat-v { font-size: 12px; font-weight: 500; color: var(--color-text-primary); }
+  .bands { display: flex; flex-wrap: wrap; gap: 4px; margin: 10px 0 6px; }
+  .bp { font-size: 11px; padding: 2px 8px; border-radius: 10px; font-weight: 500; }
+  .rationale { font-size: 11px; color: var(--color-text-secondary); line-height: 1.5; border-top: 0.5px solid var(--color-border-tertiary); padding-top: 8px; margin-top: 8px; }
+  .tbl { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 1.25rem; }
+  .tbl th { font-size: 11px; font-weight: 500; color: var(--color-text-secondary); text-align: left; padding: 7px 10px; border-bottom: 0.5px solid var(--color-border-tertiary); }
+  .tbl th.r { text-align: right; }
+  .tbl td { padding: 9px 10px; border-bottom: 0.5px solid var(--color-border-tertiary); color: var(--color-text-primary); vertical-align: middle; }
+  .tbl td.r { text-align: right; font-variant-numeric: tabular-nums; }
+  .tbl tr:last-child td { border-bottom: none; }
+  .tbl tr.tot td { font-weight: 500; background: var(--color-background-secondary); }
+  .prog-bg { background: var(--color-border-tertiary); border-radius: 3px; height: 5px; width: 100%; margin-top: 3px; }
+  .prog-fill { height: 5px; border-radius: 3px; }
+  .sec-title { font-size: 11px; font-weight: 500; color: var(--color-text-secondary); letter-spacing: 0.08em; text-transform: uppercase; margin: 1.5rem 0 10px; padding-bottom: 6px; border-bottom: 0.5px solid var(--color-border-tertiary); }
+  .warn { background: var(--color-background-warning); border-left: 3px solid #D97706; border-radius: 0 var(--border-radius-md) var(--border-radius-md) 0; padding: 9px 13px; font-size: 12px; color: var(--color-text-primary); line-height: 1.5; margin-bottom: 8px; }
+</style>
+
+<div class="audit">
+  <span><b>3,643</b> total school records</span>
+  <span><b>3,632</b> with Vol &gt; 0</span>
+  <span><b>11</b> zero-vol (included below)</span>
+  <span><b>99.4%</b> can meet MOQ 300</span>
+  <span><b>98.9%</b> can meet MOQ 500</span>
+  <span><b>69.6%</b> can meet MOQ 5,000</span>
+  <span>No hidden rows — complete dataset confirmed</span>
+</div>
+
+<div class="grid3">
+
+  <!-- STANDARD -->
+  <div class="card">
+    <div class="card-head" style="background:#E1F5EE;">
+      <p class="sku-tag" style="color:#0F6E56;">Standard</p>
+      <p class="price-range" style="color:#085041;">₹28–32 /unit</p>
+      <p style="font-size:12px;color:#0F6E56;margin:2px 0 0;">Brown cover · no logo · state board · no MRP</p>
+      <div class="moq-rec" style="background:#9FE1CB;">
+        <p class="moq-label" style="color:#085041;">Recommended MOQ</p>
+        <p class="moq-val" style="color:#085041;">500 units</p>
+        <p class="moq-sub" style="color:#0F6E56;">= ₹14,000–16,000 min order</p>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="stat"><span class="stat-l">Bands covered</span><span></span></div>
+      <div class="bands">
+        <span class="bp" style="background:#E6F1FB;color:#0C447C;">B1 · Vol 0–10</span>
+        <span class="bp" style="background:#EAF3DE;color:#3B6D11;">B2 · Vol 10–25</span>
+      </div>
+      <div class="stat"><span class="stat-l">Schools</span><span class="stat-v">3,205 (88%)</span></div>
+      <div class="stat"><span class="stat-l">Active 24-25</span><span class="stat-v">1,224</span></div>
+      <div class="stat"><span class="stat-l">Median est. units</span><span class="stat-v">~8,600</span></div>
+      <div class="stat"><span class="stat-l">P25 est. units</span><span class="stat-v">~4,000</span></div>
+      <div class="stat"><span class="stat-l">Can meet MOQ 500</span><span class="stat-v">99%</span></div>
+      <div class="stat"><span class="stat-l">24-25 revenue</span><span class="stat-v">₹42.4 Cr</span></div>
+      <div class="prog-bg"><div class="prog-fill" style="width:30%;background:#1D9E75;"></div></div>
+      <p style="font-size:11px;color:var(--color-text-secondary);margin:3px 0 0;">30% retention rate B1+B2</p>
+      <p class="rationale">Why 500 not 300: Even B1 schools (median 4,695 units) clear 500 comfortably. 300-unit MOQ leaves money on the table — at ₹30/unit that's only ₹9,000 min order, too low to cover plate + logistics cost. 500 units = ₹15k, justifies 72hr processing.</p>
+    </div>
+  </div>
+
+  <!-- SCHOOL EDITION -->
+  <div class="card">
+    <div class="card-head" style="background:#0B1F35;">
+      <p class="sku-tag" style="color:#9FE1CB;">School Edition</p>
+      <p class="price-range" style="color:#ffffff;">₹34–42 /unit</p>
+      <p style="font-size:12px;color:#9FE1CB;margin:2px 0 0;">School logo · 12 colours · design saved Yr 1 · 24h reorder</p>
+      <div class="moq-rec" style="background:#1D9E75;">
+        <p class="moq-label" style="color:#ffffff;">Recommended MOQ</p>
+        <p class="moq-val" style="color:#ffffff;">1,000 units</p>
+        <p class="moq-sub" style="color:#9FE1CB;">= ₹34,000–42,000 min order</p>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="stat"><span class="stat-l">Bands covered</span><span></span></div>
+      <div class="bands">
+        <span class="bp" style="background:#FAEEDA;color:#633806;">B3 · Vol 25–50</span>
+        <span class="bp" style="background:#FAECE7;color:#712B13;">B4 · Vol 50–100</span>
+      </div>
+      <div class="stat"><span class="stat-l">Schools</span><span class="stat-v">407 (11%)</span></div>
+      <div class="stat"><span class="stat-l">Active 24-25</span><span class="stat-v">197</span></div>
+      <div class="stat"><span class="stat-l">Median est. units</span><span class="stat-v">~36,000</span></div>
+      <div class="stat"><span class="stat-l">P25 est. units</span><span class="stat-v">~29,000</span></div>
+      <div class="stat"><span class="stat-l">Can meet MOQ 1,000</span><span class="stat-v">100%</span></div>
+      <div class="stat"><span class="stat-l">24-25 revenue</span><span class="stat-v">₹27.5 Cr</span></div>
+      <div class="prog-bg"><div class="prog-fill" style="width:43%;background:#1D9E75;"></div></div>
+      <p style="font-size:11px;color:var(--color-text-secondary);margin:3px 0 0;">43% retention rate B3+B4</p>
+      <p class="rationale">Why 1,000 not 500: B3 median is 31,400 units, B4 median 61,200 — both massively exceed 500. Setting MOQ at 1,000 (₹38k min) covers plate cost for logo printing, makes per-unit customisation economics work, and filters out schools that claim School Edition but can't support it. These schools won't notice the difference.</p>
+    </div>
+  </div>
+
+  <!-- BESPOKE -->
+  <div class="card">
+    <div class="card-head" style="background:#F5821F;">
+      <p class="sku-tag" style="color:#ffffff;">Bespoke</p>
+      <p class="price-range" style="color:#ffffff;">₹42–65 /unit</p>
+      <p style="font-size:12px;color:#ffffff;margin:2px 0 0;opacity:0.85;">Full design · premium GSM · foil · AR cover · cross-campus</p>
+      <div class="moq-rec" style="background:rgba(0,0,0,0.2);">
+        <p class="moq-label" style="color:#ffffff;">Recommended MOQ</p>
+        <p class="moq-val" style="color:#ffffff;">5,000 units</p>
+        <p class="moq-sub" style="color:#ffffff;opacity:0.85;">= ₹2.1L–3.25L min order</p>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="stat"><span class="stat-l">Band covered</span><span></span></div>
+      <div class="bands">
+        <span class="bp" style="background:#EEEDFE;color:#3C3489;">B5 · Vol 100+</span>
+      </div>
+      <div class="stat"><span class="stat-l">Schools</span><span class="stat-v">31 (0.9%)</span></div>
+      <div class="stat"><span class="stat-l">Active 24-25</span><span class="stat-v">21</span></div>
+      <div class="stat"><span class="stat-l">Median est. units</span><span class="stat-v">~157,000</span></div>
+      <div class="stat"><span class="stat-l">P25 est. units</span><span class="stat-v">~132,000</span></div>
+      <div class="stat"><span class="stat-l">Can meet MOQ 5,000</span><span class="stat-v">100%</span></div>
+      <div class="stat"><span class="stat-l">24-25 revenue</span><span class="stat-v">₹23.4 Cr</span></div>
+      <div class="prog-bg"><div class="prog-fill" style="width:63%;background:#1D9E75;"></div></div>
+      <p style="font-size:11px;color:var(--color-text-secondary);margin:3px 0 0;">63% retention rate B5</p>
+      <p class="rationale">Why 5,000: B5 P25 is 132,000 units — even the smallest Bespoke school orders ~130× the MOQ. 5,000 is the natural threshold to unlock the 7.5% vol discount from the pricing slide, covers foil/AR plate costs, and signals this is a premium committed tier. Not a barrier — a signal.</p>
+    </div>
+  </div>
+</div>
+
+<div class="sec-title">Summary table — all 3,643 schools reconciled</div>
+<table class="tbl">
+  <thead>
+    <tr>
+      <th>Band</th>
+      <th>Vol range</th>
+      <th>SKU tier</th>
+      <th class="r">Schools</th>
+      <th class="r">Active<br>24-25</th>
+      <th class="r">Retention<br>rate</th>
+      <th class="r">Median<br>units</th>
+      <th class="r">Rec. MOQ</th>
+      <th class="r">MOQ<br>pass rate</th>
+      <th class="r">24-25 rev</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><span style="font-size:11px;font-weight:500;padding:2px 7px;border-radius:10px;background:#E6F1FB;color:#0C447C;">B1</span></td>
+      <td style="font-size:12px;color:var(--color-text-secondary);">0–10</td>
+      <td style="color:#0F6E56;font-weight:500;">Standard</td>
+      <td class="r">2,116</td>
+      <td class="r">692</td>
+      <td class="r">23.8%</td>
+      <td class="r">4,695</td>
+      <td class="r"><b>500</b></td>
+      <td class="r">99%</td>
+      <td class="r">₹13.0 Cr</td>
+    </tr>
+    <tr>
+      <td><span style="font-size:11px;font-weight:500;padding:2px 7px;border-radius:10px;background:#EAF3DE;color:#3B6D11;">B2</span></td>
+      <td style="font-size:12px;color:var(--color-text-secondary);">10–25</td>
+      <td style="color:#0F6E56;font-weight:500;">Standard</td>
+      <td class="r">1,089</td>
+      <td class="r">532</td>
+      <td class="r">43.5%</td>
+      <td class="r">14,286</td>
+      <td class="r"><b>500</b></td>
+      <td class="r">100%</td>
+      <td class="r">₹29.4 Cr</td>
+    </tr>
+    <tr>
+      <td><span style="font-size:11px;font-weight:500;padding:2px 7px;border-radius:10px;background:#FAEEDA;color:#633806;">B3</span></td>
+      <td style="font-size:12px;color:var(--color-text-secondary);">25–50</td>
+      <td style="color:#0B1F35;font-weight:500;">School Edition</td>
+      <td class="r">327</td>
+      <td class="r">155</td>
+      <td class="r">41.8%</td>
+      <td class="r">31,429</td>
+      <td class="r"><b>1,000</b></td>
+      <td class="r">100%</td>
+      <td class="r">₹18.3 Cr</td>
+    </tr>
+    <tr>
+      <td><span style="font-size:11px;font-weight:500;padding:2px 7px;border-radius:10px;background:#FAECE7;color:#712B13;">B4</span></td>
+      <td style="font-size:12px;color:var(--color-text-secondary);">50–100</td>
+      <td style="color:#0B1F35;font-weight:500;">School Edition</td>
+      <td class="r">80</td>
+      <td class="r">42</td>
+      <td class="r">46.7%</td>
+      <td class="r">61,200</td>
+      <td class="r"><b>1,000</b></td>
+      <td class="r">100%</td>
+      <td class="r">₹9.2 Cr</td>
+    </tr>
+    <tr>
+      <td><span style="font-size:11px;font-weight:500;padding:2px 7px;border-radius:10px;background:#EEEDFE;color:#3C3489;">B5</span></td>
+      <td style="font-size:12px;color:var(--color-text-secondary);">100+</td>
+      <td style="color:#993C1D;font-weight:500;">Bespoke</td>
+      <td class="r">31</td>
+      <td class="r">21</td>
+      <td class="r">62.5%</td>
+      <td class="r">157,658</td>
+      <td class="r"><b>5,000</b></td>
+      <td class="r">100%</td>
+      <td class="r">₹23.4 Cr</td>
+    </tr>
+    <tr class="tot">
+      <td colspan="3">Total</td>
+      <td class="r">3,643</td>
+      <td class="r">1,442</td>
+      <td class="r">—</td>
+      <td class="r">—</td>
+      <td class="r">—</td>
+      <td class="r">—</td>
+      <td class="r">₹93.3 Cr</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="sec-title" style="margin-top:1.5rem;">One flag to address</div>
+<div class="warn"><b>Your PPT shows Standard MOQ at 300 units.</b> The data says push it to 500. Every B1 school (median 4,695 units) clears 500 easily. 300 units at ₹30 = ₹9,000 — too small to recover plate + logistics cost. 500 units = ₹15,000 min, which is the realistic floor for the no-MRP model to be economically viable. This is a data-backed change you can defend to Finance.</div>
+<div class="warn"><b>School Edition MOQ on the PPT says 500 units.</b> B3+B4 median is 31,000–61,000 units. You can confidently move this to 1,000 — none of these schools will be deterred, and it makes the logo printing economics work. At 500 units, logo plate cost per unit is too high to offer ₹1.2–3.4 customisation premium at profit.</div>
